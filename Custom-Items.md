@@ -21,4 +21,5 @@ Custom Items are registered using a specific JSON format.
   - `events` *Object* - Listeners for events associated with this object. Each value to each key of this object must be a list of DSL scripts.
     - `right_click` - Events to run when a player right clicks using this item. Scripts must accept an `event[item.right_click]` event.
     - `left_click` - Events to run when a player left clicks using this item. Scripts must accept an `event[item.left_click]` event.
+    - `menu_click` - Events to run when a player clicks this item in a custom inventory. Scripts must accept an `event[item.menu_click]` event.
 
