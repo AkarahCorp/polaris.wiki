@@ -27,5 +27,6 @@ For example, to specify a listener for when a custom entity is ticked, you must 
 - `entity.interact` - Executed when a player right clicks an entity. Specified in the `interact` entity event field.
 
 ### Item Events
-- `player.left_click` - Executed when a player left clicks with a custom item. Specified in the `left_click` item event.
-- `player.right_click` - Executed when a player right clicks with a custom item. Specified in the `right_click` item event.
+- `item.left_click` - Executed when a player left clicks with a custom item. Specified in the `left_click` item event.
+- `item.right_click` - Executed when a player right clicks with a custom item. Specified in the `right_click` item event.
+- `item.menu_click` - Executed when a player clicks a custom item in a custom inventory. Specified in the `menu_click` item event.
