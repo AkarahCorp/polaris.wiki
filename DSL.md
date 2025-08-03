@@ -1,7 +1,7 @@
 # Events
 Event scripts are created in this pattern:
 ```lua
-function(e: event[<event name>]) -> void {
+event <event_name>(<parameters...>) -> void {
   // ...
 }
 ```
