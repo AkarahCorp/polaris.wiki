@@ -1,8 +1,7 @@
 # Custom Items Overview
 Custom Items are the declarative way of adding new items to the server. They can be found in your datapacks, at `/data/<namespace>/engine/item/`.
 Custom Items are able to:
-- Listen to interactions with the item
-- Specify name, stats, and other information
+- Specify name, stats, and vanilla components
 - Be decorated using item templates
 
 # Format
