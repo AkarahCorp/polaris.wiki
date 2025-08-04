@@ -16,6 +16,9 @@ function() -> void {
 
 This is a function that takes in 0 parameters, and returns no value.
 
+Each function file is representable by an **Identifier**, just like vanilla datapack functions are. 
+For example, to call a function stored in `test/engine/dsl/hello.aka`, you would use `test:hello` for the resource location, or in a script, use `test.hello()`.
+
 ## Control Flow
 ```lua
 if <condition> {
