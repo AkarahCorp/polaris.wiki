@@ -25,6 +25,47 @@ For example, `a->b(c)` calls function `b` with the parameters `(a, c)`.
 
 This syntax is actually required in some situations, for example with built-in functions.
 
+## Comments
+You can insert comments in your code using `#`. 
+All contents after a `#` will be ignored until the next line.
+
+## Operators
+Polaris provides you with several operators to do things with.
+
+`->` is an example of one operator, but there are many more.
+
+### Arithmetic
+You can perform basic arithmetic using `+`, `-`, `*`, and `/`.
+
+```lua
+function $test:hello() {
+  x = 10
+  y = x + 5
+  debug.log(y) # 15
+}
+```
+This also applies to `-` for subtraction, `*` for multiplication, and `/` for division.
+
+### Comparison
+You can perform comparison with `==`, `!=`, `>`, `<`, `>=`, and `<=`.
+
+```lua
+function $test:hello() {
+  x = 10
+  y = 20
+  debug.log(x == y) # false
+  debug.log(x != y) # true
+  debug.log(x > y) # false
+  debug.log(x < y) # true
+}
+```
+
+- `==` represents equality
+- `!=` represents non-equality
+- `>` represents a number being greater than another
+- `<` represents a number being lesser than another
+- `>=` and `<=` mean the same as their `>` and `<` counterparts, but also returning true if they're equal
+
 ## Control Flow
 ```lua
 if <condition> {
