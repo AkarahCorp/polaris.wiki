@@ -5,19 +5,25 @@ Polaris' DSL allows you to script complex logic for your Minecraft server.
 The DSL has a very simple syntax.
 
 ## Functions
-Each script must be a function, or an event (see below for more details).
+Each script must have a function, an event (see below for more details), or a struct. 
 
 An example of a function is this:
 ```lua
-function() -> void {
+function $test:hello() -> void {
 
 }
 ```
 
-This is a function that takes in 0 parameters, and returns no value.
+This is a function under the identifier `test:hello` that takes in 0 parameters, and returns no value.
 
-Each function file is representable by an **Identifier**, just like vanilla datapack functions are. 
-For example, to call a function stored in `test/engine/dsl/hello.aka`, you would use `test:hello` for the resource location, or in a script, use `test.hello()`.
+Each function is nameable by an **Identifier**, just like vanilla datapack functions are. 
+For example, to call a function named `test:hello`, use `test.hello()` when coding.
+
+You can also simplify calls by using `->` syntax.
+
+For example, `a->b(c)` calls function `b` with the parameters `(a, c)`.
+
+This syntax is actually required in some situations, for example with built-in functions.
 
 ## Control Flow
 ```lua
@@ -27,15 +33,15 @@ if <condition> {
 ```
 This is an if statement. It allows you to run a block of code if a condition is true.
 
-```
-foreach <variable> in <list> {
+```lua
+for <variable> in <list> {
 
 }
 ```
 This is a `foreach` loop. The block of code will execute for every entry in the provided list, setting the provided variable to the currently running entry.
 
 For example, in:
-``` 
+``` lua
 player = ...
 
 foreach value in [1, 2, 3] {
@@ -44,7 +50,7 @@ foreach value in [1, 2, 3] {
 ```
 This will send the player 3 messgaes: `1`, `2`, and `3`.
 
-```
+```lua
 repeat <times> {
 
 }
@@ -53,13 +59,13 @@ Sometimes you just want to repeat a certain number of times. This allows you to 
 
 > **TIP**
 > If you want to keep track of the index, it's recommended to use the `foreach` and `range` functions. For example:
-> ```
+> ```lua
 > repeat 5 {
 > 
 > }
 > ```
 > can be replaced with:
-> ```
+> ```lua
 > foreach idx in range(1, 5) {
 > 
 > }
@@ -99,3 +105,62 @@ For example, to specify a listener for when a custom entity is ticked, you must 
 - `item.right_click` - Executed when a player right clicks with a custom item.
 - `item.menu_click` - Executed when a player clicks a custom item in a custom inventory.
 - `item.get_stats` - Executed every time an items stats is calculated. This can be used for dynamically manipulating an items' stats.
+
+# Datatypes
+Polaris has several data-types you can take advantage of.
+
+# Structures
+Sometimes you want to store data in a more structured way.
+
+For example, you want to store a 2d point.
+
+While you can do this:
+```lua
+function $test:main() -> void {
+ px = 10
+ py = 20
+}
+```
+
+You can use a structure to define a Point.
+
+```lua
+struct $test:point {
+ x: number,
+ y: number
+}
+```
+
+Generally, a structure has a series of fields, each with a name and a type.
+
+Fields can also be given a default value to use as a fallback.
+Note that a new value is created each time a field is retrieved, so this value should be simple to construct.
+```lua
+struct $test:user {
+ name = "John Doe",
+ gender = "Male",
+ age = 18
+}
+```
+
+To instantiate an instance of a structure, use the `new` syntax. You will then need to set a value for each required field.
+
+To read a field, you just access it using `->`.
+```lua
+function $test:main() -> void {
+  point = new $test:point { x = 10, y = 20 }
+  debug.log(point->x) # 10
+}
+```
+> **NOTE** 
+> This is technically just a function call under the hood.
+
+You can edit a field by passing a value into the call.
+```lua
+function $test:main() -> void {
+  point = new $test:point { x = 10, y = 20 }
+  point->x(30)
+  debug.log(point->x) # 30
+}
+```
+
