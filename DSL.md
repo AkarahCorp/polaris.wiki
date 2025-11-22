@@ -66,6 +66,11 @@ function $test:hello() {
 - `<` represents a number being lesser than another
 - `>=` and `<=` mean the same as their `>` and `<` counterparts, but also returning true if they're equal
 
+### Passing Operator
+Polaris supports a form of UFCS. This means that you can call a function as `f(x, y)` or `x->f(y)`. If you are doing a simpler call such as `x->f`, you may omit the parenthesis.
+
+This can be used for chaining operations.
+
 ## Control Flow
 ```lua
 if <condition> {
