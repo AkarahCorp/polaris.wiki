@@ -13,4 +13,12 @@ For example, you may know the say command. `/say` sends whatever you type into t
 
 <img width="400" height="864" alt="image" src="https://github.com/user-attachments/assets/d4235eb9-4e97-400f-a52b-1d65f291e040" />
 
-This tree represents how Brigadier sees the command.
+This tree represents how Brigadier sees the command. It checks for the root command `/say`, then parses the argument, and then executes the output.
+
+You will structure your commands similarly to this.
+
+## Representation
+Your JSON file is comprised of a simpler form of these command nodes. Each node is a JSON object, with a `type` key to discern what it is.
+
+### `literal` type
+When `type` is `"literal"`, you create
