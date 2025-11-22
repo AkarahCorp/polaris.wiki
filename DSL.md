@@ -155,6 +155,27 @@ For example, to specify a listener for when a custom entity is ticked, you must 
 # Datatypes
 Polaris has several data-types you can take advantage of.
 
+Note that Polaris is statically typed, which means every value has a specific type that can't be modified.
+For example,
+```lua
+my_var = 10
+```
+`my_var` has a type of `number`.
+
+# Primitives
+Polaris has a handful of primitive types.
+- `number`, for the technically inclined this is a 64-bit floating point unit. For laymen, this is simply a decimal number.
+- `string` is a series of characters, akin to a line of text.
+- `boolean` is a value that is either `true` or `false`, usuable in `if` conditions.
+
+# Composable Types
+Some types can be composed.
+- `list[T]` is multiple values of type `T` in one place. For example, `[1, 2, 3]` is a `list[number]`.
+- `dict[K, V]` is a key to value mapping, where you can put in a key and get a value out. For example, a `{ "hello": 10 }` is a `dict[string, number]`.
+
+# Minecraft Primitives
+- `text` is a text component. See https://minecraft.wiki/w/Text_component_format
+
 # Structures
 Sometimes you want to store data in a more structured way.
 
@@ -210,3 +231,4 @@ function $test:main() -> void {
 }
 ```
 
+You can view the DSL Built-in Functions page for a complete list of primitive types.
