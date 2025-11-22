@@ -17,7 +17,7 @@ They generally follow this format.
         "polaris:player.tick"
     ],
     "criteria": {
-        "match_player_stat": {
+        "akarahnet:match_player_stat": {
             "id": "fish_caught",
             "min": 1
         }
