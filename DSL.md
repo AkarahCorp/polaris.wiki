@@ -172,6 +172,7 @@ Polaris has a handful of primitive types.
 Some types can be composed.
 - `list[T]` is multiple values of type `T` in one place. For example, `[1, 2, 3]` is a `list[number]`.
 - `dict[K, V]` is a key to value mapping, where you can put in a key and get a value out. For example, a `{ "hello": 10 }` is a `dict[string, number]`.
+- `nullable[T]` can represent the absence of a value. For example, a `nullable[number]` is either `null` or a value of type `number`. You have to use one of it's helper methods to access the value inside.
 
 # Minecraft Primitives
 - `text` is a text component. See https://minecraft.wiki/w/Text_component_format
@@ -232,3 +233,19 @@ function $test:main() -> void {
 ```
 
 You can view the DSL Built-in Functions page for a complete list of primitive types.
+
+# Panicking
+Sometimes. your code may be in an invalid state. Something you can do is *panic*.
+
+This will cause that current thread to halt execution, and log an error to all operators in the chat.
+
+## Reading Error Logs
+<img width="660" height="167" alt="image" src="https://github.com/user-attachments/assets/f0db6955-f80a-4460-be69-9fbb9f213f35" />
+
+This is an example of a stack trace. It is a bit verbose, let's break it down.
+Generally, you will want to read top to bottom.
+
+A stack trace is composed of a series of different lines. This shows you where your code was executing, and where exactly the error occured. In this case, the error occurred because we unwrapped a null instance of a `nullable` value. (Note that we don't know the inner type of `nullable` at runtime, since Java, and consequently Polaris, erases generic types at runtime)
+
+We see further below that this happened at a `player.click_action` event. This event gets called whenever the player submits a dialog. So, we know something happened in our code that handles dialog input submissions. It convientily tells us the file is `akarahnet:auction/submit`, where the error occurred on line 20.
+ 
