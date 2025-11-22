@@ -47,5 +47,19 @@ You may want to check if a player matches certain conditions before awarding an 
 - `polaris:any_of` - Takes a list of criteria objects, and returns true if any of the conditions inside are true
 - `polaris:all_of` - Takes a list of criteria objects, and returns true if all of the conditions inside are true
 
-## Listening
+You can define criteria in the `data/<namespace>/engine/achievement/criteria` folder. You will provide a JSON object with a `function` key that has the ID of the corresponding function to evaluate the criteria.
+```json
+{
+    "function": "akarahnet:achievement/check_criteria/match_player_stat"
+}
+```
+
+This function will be called with certain values:
+```lua
+function $akarahnet:achievement/check_criteria/match_player_stat(player: entity, flags: dict[string, any]) -> boolean {
+    # ...
+}
+``` 
+
+## Listening to Achievements
 You can detect to when a custom achievement is awarded using the `player.complete_achievement` event, which accepts a `player` parameter and an `identifier` parameter, with the ID of the achievement. 
