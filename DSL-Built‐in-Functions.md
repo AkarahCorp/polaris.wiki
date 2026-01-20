@@ -1,4 +1,6 @@
 # number
+
+## Trigonometry
 #### `sin(n: number) -> number`
 
 Returns the sine of this number.
@@ -11,10 +13,24 @@ Returns the cosine of this number.
 
 Returns the tangent of this number.
 
+## Exponents and Logarithms
 #### `sqrt(n: number) -> number`
 
-Returns the highest nearest integer.
+Returns the square root of this number.
 
+#### `cbrt(n: number) -> number`
+
+Returns the cube root of this number.
+
+#### `pow(rhs: number, lhs: number) -> number`
+
+Returns the exponents of two numbers.
+
+#### `abs(n: number) -> number`
+
+Returns the absolute value of this number.
+
+## Rounding
 #### `floor(n: number) -> number`
 
 Returns the lowest nearest integer.
@@ -27,33 +43,32 @@ Returns the highest nearest integer.
 
 Returns the nearest integer.
 
+#### `round_to(n: number, factor: number) -> number`
+
+Returns the nearest multiple of the provided factor.
+
+#### `rem(lhs: number, rhs: number) -> number`
+
+Returns the remainder of two numbers.
+
+## Arithmetic
 #### `add(lhs: number, rhs: number) -> number`
 
 Returns the sum of two numbers.
 
-#### `rem(lhs: number, rhs: number) -> number`
-
-Returns the sum of two numbers.
-
-#### `cbrt(n: number) -> number`
-
-Returns the highest nearest integer.
-
 #### `sub(lhs: number, rhs: number) -> number`
 
-Returns the sum of two numbers.
+Returns the difference of two numbers.
 
 #### `div(lhs: number, rhs: number) -> number`
 
-Returns the sum of two numbers.
+Returns the quotient of two numbers.
 
 #### `mul(lhs: number, rhs: number) -> number`
 
-Returns the sum of two numbers.
+Returns the multiple of two numbers.
 
-#### `round_to(n: number, factor: number) -> number`
 
-Returns the nearest multiple of the provided factor.
 
 
 
