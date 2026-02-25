@@ -100,7 +100,7 @@ Attempts to parsing.
 
 #### `starts_with(this: string, content: string) -> boolean`
 
-**Splits a string into a list, each entry is delimited based on the content.**
+???? Splits a string into a list, each entry is delimited based on the content.
 
 
 
@@ -112,7 +112,7 @@ Attempts to parsing.
 # list
 #### `size<T>(this: list[T]) -> number`
 
-**Creates a copy of the provided list with no duplicate entries.**
+???? Creates a copy of the provided list with no duplicate entries.
 
 #### `get<T>(this: list[T], index: number) -> nullable[T]`
 
@@ -252,7 +252,7 @@ Returns a new copy of this vector, with the new X component specified.
 # world
 #### `entities(this: world) -> list[entity]`
 
-** Returns the inventory present in the block at the given position. Returns null if the block is not a container. **
+???? Returns the inventory present in the block at the given position. Returns null if the block is not a container. 
 
 #### `set_block(this: world, position: vector, block_type: identifier, block_state?: dict[string, any], update?: boolean) -> void`
 
@@ -280,7 +280,7 @@ Gets the name of the provided entity.
 
 #### `remove(this: entity) -> void`
 
-** Returns the UUID of the entity. **
+???? Returns the UUID of the entity. 
 
 #### `type(this: entity) -> identifier`
 
@@ -300,7 +300,7 @@ Returns the direction of this entity, in the form of an X/Y/Z vector.
 
 #### `item(this: entity) -> nullable[item]`
 
-** Returns the UUID of the entity. **
+???? Returns the UUID of the entity. 
 
 #### `stat(this: entity, stat: string) -> number`
 
@@ -348,7 +348,7 @@ Gets the stat key for the given player, returning 0.0 as a default.
 
 #### `add_stats(this: entity, stats: stat_obj) -> void`
 
-** Returns the UUID of the entity. **
+???? Returns the UUID of the entity. 
 
 #### `set_sidebar(this: entity, lines: list[text]) -> void`
 
@@ -360,19 +360,19 @@ Returns the selected slot in the hotbar of the entity.
 
 #### `spawn_owned_item(this: entity, item: item, position: vector) -> void`
 
-** Returns the selected slot in the hotbar of the entity. **
+???? Returns the selected slot in the hotbar of the entity. 
 
 #### `set_velocity(this: entity, velocity: vector) -> void`
 
-** Returns the selected slot in the hotbar of the entity. **
+???? Returns the selected slot in the hotbar of the entity. 
 
 #### `set_cursor_item(this: entity, item: item) -> void`
 
-** Returns the selected slot in the hotbar of the entity. **
+???? Returns the selected slot in the hotbar of the entity. 
 
 #### `cursor_item(this: entity) -> item`
 
-** Returns the selected slot in the hotbar of the entity. **
+???? Returns the selected slot in the hotbar of the entity. 
 
 #### `world(this: entity) -> world`
 
@@ -388,7 +388,7 @@ Teleports the entity to the given position.
 
 #### `play_sound(this: entity, sound: identifier, pitch?: number, volume?: number) -> void`
 
-** Returns the selected slot in the hotbar of the entity. **
+???? Returns the selected slot in the hotbar of the entity. 
 
 #### `inventory(this: entity) -> inventory`
 
@@ -492,7 +492,7 @@ Returns the amount of items in the item stack.
 
 #### `stats(item: item, entity: nullable[entity]) -> stat_obj`
 
-**Returns the amount of items in the item stack.**
+???? Returns the amount of items in the item stack.
 
 #### `lore(item: item) -> list[text]`
 
@@ -536,7 +536,7 @@ Returns the action content of the text component.
 
 #### `hover_item(this: text, hover_item: item) -> text`
 
-**Changes the color of the text to the hex code provided.**
+???? Changes the color of the text to the hex code provided.
 
 
 
@@ -624,7 +624,7 @@ Returns the number of ticks the server has been up.
 
 #### `server__players() -> list[entity]`
 
-** Returns the number of ticks the server has been up. **
+???? Returns the number of ticks the server has been up. 
 
 #### `debug__log(s: any) -> void`
 
@@ -636,7 +636,7 @@ Returns a random number between 0 and 1.
 
 #### `run_delayed(delay: number, runnable: function() -> void) -> void`
 
-** Logs a string to the console. **
+???? Logs a string to the console. 
 
 #### `cell__create<T>(value: T) -> cell[T]`
 
@@ -644,7 +644,7 @@ Wraps a value in a cell.
 
 #### `stat_obj__create(value: dict[string, number]) -> stat_obj`
 
-** Wraps a value in a cell. **
+???? Wraps a value in a cell. 
 
 
 
